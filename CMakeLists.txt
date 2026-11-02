@@ -15,7 +15,9 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # Pulled in as a git submodule at extern/CommonLibSSE-NG. This is the
 # integration pattern alandtse's README recommends — the vcpkg path is
 # explicitly unmaintained for this fork (older Color-Glass port pins
-# upstream 3.7.0, not this 4.18.x ng tree).
+# upstream 3.7.0, not this ng tree). The submodule is pinned to v15.4.0.
+#
+# v15.4.0 supports Skyrim 1.7.x and Address Library format 5.
 #
 # Configure CLib's CMake options BEFORE add_subdirectory so they apply at
 # its project() call.
