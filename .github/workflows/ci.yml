@@ -1,8 +1,9 @@
 name: CI
 
 on:
+  workflow_dispatch:
   push:
-    branches: [master]
+    branches: [master, "fix/**"]
   pull_request:
     branches: [master]
 
@@ -51,5 +52,12 @@ jobs:
         run: cmake --preset vs2022-windows
 
       - name: Compile native plugin
-        # Compile only: no Papyrus packaging, artifact upload, or game execution.
+        # Compile only: no Papyrus packaging or game execution.
         run: cmake --build --preset vs2022-windows --parallel 2
+
+      - name: Upload native plugin
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: BarefootRealismNG-dll
+          path: build/Release/BarefootRealismNG.dll
+          if-no-files-found: error
